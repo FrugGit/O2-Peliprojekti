@@ -1,86 +1,100 @@
 const gridWidth = 20
 const gridHeight = 15
-const removedDataCenters = []
-let gameOver = false
-let dataCenterSpeed = 1.6
-let currentPlayerPosition = 290
-let isGoingRight = true
-let dataCenterID
+
+// gameState sisältää pelissä käytettävät ominaisuudet etteivät ne vain loju tuolla globaalisti;
+// gameState käytetään parametrina funktioissa joko klassisesti jolloin:
+// -funktiossa viitataan gameStateen state-parametrilla, esim. state.gameWon
+// tai  eri tyylillä esim. insertDataCenter({ dataCenters, removedDataCenters }), jolloin:
+// -funktiossa viitataan suoraan gameStaten sisältöön.
+const gameState = {
+    gameover : false,
+    gameWon : false,
+    dataCenterSpeed : 1.6,
+    currentPlayerPosition : 290,
+    isGoingRight : true,
+    direction: 1,
+    dataCenterID : undefined,
+    dataCenters : [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59
+    ],
+    removedDataCenters : []
+}
 
 const createGridOn = (parentID) => {
-  const parentElement = document.getElementById(parentID);
-  console.log(parentElement);
-  const grid = document.createElement("div");
-  grid.classList.add("grid");
-//   grid.style.width = width + "px";
-//   grid.style.height = height + "px"; //Näitä ei välttämättä tarvita nyt kun on jo tuolla CSS-tiedostossa nuo mitat
-  parentElement.appendChild(grid);
-  return grid;
+    const parentElement = document.getElementById(parentID);
+    console.log(parentElement);
+    const grid = document.createElement("div");
+    grid.classList.add("grid");
+    parentElement.appendChild(grid);
+    return grid;
 };
 
 const grid = createGridOn("game-container");
 
-//luo gridin sisään gridin palikat
-for (let i = 0; i < gridWidth * gridHeight; i++) {
-    const square = document.createElement("div")
-    grid.appendChild(square)
+// muutettu gridin luonti funktioksi
+function createGridBlocks(width, height) {
+    for (let i = 0; i < width * height; i++) {
+        const square = document.createElement("div")
+        grid.appendChild(square)
+    }
 }
 
-const squares = Array.from(document.querySelectorAll(".grid div"))
+createGridBlocks(gridWidth, gridHeight)
 
-const dataCenters = [
-    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-    20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
-    40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59
-]
+// muutettu nimeksi gameGrid pelkän gridin sijaan; selventävä muutos
+const gameGrid = Array.from(document.querySelectorAll(".grid div"))
 
-// luo datacenterin ruudun sisään
-function insertDataCenter() {
+console.log(gameState)
+
+// funktio luo datacenterin ruudun sisään
+function insertDataCenter({ dataCenters, removedDataCenters }) {
     for (let i = 0; i < dataCenters.length; i++) {
-        if (!removedDataCenters.includes(i)) { // voi muuttaa ehkä if (i in removedDataCenters)
-            squares[dataCenters[i]].classList.add("datacenter")
+        if (!removedDataCenters.includes(i)) {
+            gameGrid[dataCenters[i]].classList.add("datacenter")
         }
     }
 }
 
-insertDataCenter()
+insertDataCenter(gameState)
 
 // poistaa datacenterin omasta ruudustaan jotta se voi joko siirtyä seuraavaan tai pois pelistä
-function remove() {
+function removeFromGrid({ dataCenters }) {
     for (let i = 0; i < dataCenters.length; i++) {
-        squares[dataCenters[i]].classList.remove("datacenter")
+        gameGrid[dataCenters[i]].classList.remove("datacenter")
     }
 }
 
-const movePlayer = (event) => {
-  // nuolinäppäinten painallusten eventit täällä
-  console.log("event happening", event)
-    squares[currentPlayerPosition].classList.remove("shooter")
-    switch (event.key) {
-        case "ArrowLeft":
-            if (currentPlayerPosition % gridWidth !== 0) currentPlayerPosition -= 1
-            break
-        case "ArrowRight":
-            if (currentPlayerPosition % gridWidth < gridWidth - 1) currentPlayerPosition += 1
-            break
-    }
-    squares[currentPlayerPosition].classList.add("shooter")
+const movePlayer = (event, state) => {
+    // nuolinäppäinten painallusten eventit täällä
+    const oldPosition = state.currentPlayerPosition;
+    const column = oldPosition % gridWidth;
 
+    if (event.key === "ArrowLeft" && column > 0) {
+        state.currentPlayerPosition--;
+    } else if (event.key === "ArrowRight" && column < gridWidth - 1) {
+        state.currentPlayerPosition++;
+    } else {
+        return;
+    }
+    gameGrid[oldPosition].classList.remove("shooter")
+    gameGrid[state.currentPlayerPosition].classList.add("shooter")
 };
 
-document.addEventListener("keydown", movePlayer)
+gameGrid[gameState.currentPlayerPosition].classList.add("shooter");
+document.addEventListener("keydown", event => movePlayer(event, gameState));
 
 // kuinka usein ammus lähtee pelaajasta:
-setInterval(shoot, 700)
+setInterval(() => shoot(gameState), 700);
 
 
 //ampumisen funktio
-function shoot() {
+function shoot({currentPlayerPosition, dataCenters, removedDataCenters}) {
     let gunShot
     let currentShotPosition = currentPlayerPosition
-
     function moveShooter() {
-        squares[currentShotPosition].classList.remove("bullet")
+        gameGrid[currentShotPosition].classList.remove("bullet")
         currentShotPosition -= gridWidth
 
         if (currentShotPosition < 0) {
@@ -88,57 +102,62 @@ function shoot() {
             return
         }
 
-        squares[currentShotPosition].classList.add("bullet")
+        gameGrid[currentShotPosition].classList.add("bullet")
 
-        if (squares[currentShotPosition].classList.contains("datacenter")) {
-            squares[currentShotPosition].classList.remove("bullet")
-            squares[currentShotPosition].classList.remove("datacenter")
-            squares[currentShotPosition].classList.add("boom")
+        if (gameGrid[currentShotPosition].classList.contains("datacenter")) {
+            gameGrid[currentShotPosition].classList.remove("bullet")
+            gameGrid[currentShotPosition].classList.remove("datacenter")
+            gameGrid[currentShotPosition].classList.add("boom")
 
-            setTimeout(() => squares[currentShotPosition].classList.remove("boom"), 300)
+            setTimeout(() => gameGrid[currentShotPosition].classList.remove("boom"), 300)
             clearInterval(gunShot)
 
-            const alienRemoved = dataCenters.indexOf(currentShotPosition)
-            removedDataCenters.push(alienRemoved)
+            const dataCenterRemoved = dataCenters.indexOf(currentShotPosition)
+            removedDataCenters.push(dataCenterRemoved)
         }
     }
     gunShot = setInterval(moveShooter, 100)
 }
 
-function moveDataCenters() {
-    const leftEdge = dataCenters[0] % gridWidth === 0
-    const rightEdge = dataCenters[dataCenters.length - 1] % gridWidth === gridWidth - 1
-    remove()
+function dataCenterPhysics(state) {
+    const leftEdge = state.dataCenters[0] % gridWidth === 0
+    const rightEdge = state.dataCenters[state.dataCenters.length - 1] % gridWidth === gridWidth - 1
+    removeFromGrid(gameState)
 
-    if (rightEdge && isGoingRight) {
-        for (let i = 0; i < dataCenters.length; i++) {
-            dataCenters[i] += gridWidth + 1
-            direction = -1
-            isGoingRight = false
+    if (rightEdge && state.isGoingRight) {
+
+        for (let i = 0; i < state.dataCenters.length; i++) {
+            state.dataCenters[i] += gridWidth + 1
+            state.direction = -1
+            state.isGoingRight = false
         }
     }
 
-    if (leftEdge && !isGoingRight) {
-        for (let i = 0; i < dataCenters.length; i++) {
-            dataCenters[i] += gridWidth - 1
-            direction = 1
-            isGoingRight = true
+    if (leftEdge && !state.isGoingRight) {
+        for (let i = 0; i < state.dataCenters.length; i++) {
+            state.dataCenters[i] += gridWidth - 1
+            state.direction = 1
+            state.isGoingRight = true
         }
     }
 
-    for (let i = 0; i < dataCenters.length; i++) {
-        dataCenters[i] += direction
+    for (let i = 0; i < state.dataCenters.length; i++) {
+        state.dataCenters[i] += state.direction
     }
 
-    insertDataCenter()
+    insertDataCenter(gameState)
 
-    if (squares[currentp].classList.contains("datacenter")) {
+    if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
+        state.gameover = true
         clearInterval(dataCenterID)
     }
 
-    if (removedDataCenters.length === dataCenters.length) {
+    if (state.removedDataCenters.length === state.dataCenters.length) {
+        state.gameWon = true
         clearInterval(dataCenterID)
     }
 }
 
-dataCenterID = setInterval(moveDataCenters, 600)
+dataCenterID = setInterval(() => dataCenterPhysics(gameState), 600)
+
+// console.log(gameState.gameover, gameState.gameWon)
