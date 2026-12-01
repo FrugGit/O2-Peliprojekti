@@ -8,7 +8,8 @@
     <title>Game Project</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="nav.js" defer></script>
-    <script src="game.js" defer></script>
+    <!--script src="game.js" defer></script>-->
+    <script src="gamemenu.js" defer></script>
   </head>
 
   <body>
@@ -32,9 +33,34 @@
         <h1>Nimi</h1>
       </header>
 
+    <!-- Pelin aloitusvalikko -->
+      <div id="game-menu">
+      <div id="menu-buttons">
+      <button onclick="startGame()">START</button>
+      <button onclick="showInstructions()">INSTRUCTIONS</button>
+      <button onclick="showScoreboard()">SCOREBOARD</button>
+    </div>
+
+    <!-- Pelin ohjeet -->
+     <div id="instructions">
+     <h2>INSTRUCTIONS</h2>
+     <p>Use the left and right arrow keys to move.</p>
+     <p>Shooting is automatic.</p>
+     <p>Destroy the data centers.</p>
+     <p>Try to get the highest score!</p>
+     <button onclick="backToMenu()">BACK</button>
+     </div>
+</div>
+
       <!-- Pelialue -->
       <div id="game-container"></div>
 
+       <!-- Plein lopetus-->
+        <div id="game-end">
+          <h1 id="end-message"></h1>
+          <p id="end-reason"></p>
+          <button onclick="location.reload()">BACK TO MENU</button>
+        </div>
     </main>
 
     <script src="navigation.js"></script>
