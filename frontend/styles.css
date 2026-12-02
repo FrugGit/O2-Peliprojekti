@@ -14,7 +14,7 @@
   background: url(./assets/backgroundpicture.png);
   width: 800px;
   height: 600px;
-  border: solid black 2px;
+  border: solid rgb(144, 45, 68) 2px;
 }
 
 /* #scoreboard {
@@ -109,7 +109,8 @@ body {
   margin: 0;
   font-family:monospace;
   background-color: #fff5f8;
-  
+  background:url(./assets/background_body.png);
+  background-size: 100%;
 }
 
 /* Pääsisältö */
@@ -125,6 +126,7 @@ body {
 header {
   width: 100%;
   min-height: 120px;
+  max-height: 150px;
   background-color: lightpink;
   border: 2px solid #7a5353;
   border-radius: 5px;
@@ -133,7 +135,12 @@ header {
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  margin-left: 200px;
+  margin-bottom: 20px;
+}
+
+header img {
+  max-height: 120px;
+  justify-items: center;
 }
 
 /* #header-logo {
