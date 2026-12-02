@@ -68,8 +68,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  box-shadow: 5px 0px 10px magenta
+  box-shadow: 5px 0px 10px magenta;
+z-index: 1000;
 }
+
 #s-nav a {
   background-color: pink;
   color: white;
@@ -130,7 +132,6 @@ header {
   background-color: lightpink;
   border: 2px solid #7a5353;
   border-radius: 5px;
-
   display: flex;
   justify-content: center;
   align-items: center;
@@ -159,23 +160,22 @@ header img {
   user-select: none;
 } */
 
-/* Tässä on Auroran koodia; muutetaan: */
+
 main {
-  width: 100%;
   display: flex;
   align-items: center;
   flex-direction: column;
-  margin-left: 200px;
-  width: calc(100% - 200px);
 }
 
 /* Etusivun sisältö */
 .home-content {
+  width: 100%;
   margin-top: 30px;
   padding: 30px;
   background-color: white;
   border: 2px solid #7a5353;
   border-radius: 5px;
+  box-sizing: border-box;
 }
 
 /* Otsikot */
@@ -183,6 +183,7 @@ h1,
 h2,
 h3 {
   color: #7a5353;
+  font-family: monospace;
 }
 
 /* Aloita peli -linkki */
@@ -215,11 +216,13 @@ h3 {
 
 /* Yhteystietosivu */
 .contact-content {
+  width: 100%;
   margin-top: 30px;
   padding: 30px;
   background-color: white;
   border: 2px solid #7a5353;
   border-radius: 5px;
+  box-sizing: border-box;
 }
 
 /* Kuva ja yhteystiedot vierekkäin */
@@ -265,27 +268,40 @@ h3 {
 }
 /* Pelin aloitusvalikko */
 #game-menu {
-  display:flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  width: 800px;
+  width: 100%;
+  max-width: 800px;
   height: 400px;
   margin: auto;
   background-image: url("assets/backgroundpicture.png");
   background-size: cover;
-
-
 }
+
 /* Valikon napit */
-#menu-buttons {
-  display:flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-
+#menu-buttons button {
+  width: 220px;
+  height: 55px;
+  font-size: 22px;
+  font-family: monospace;
+  font-weight: bold;
+  color: #7a5353;
+  background-color: lightpink;
+  border: 2px solid #7a5353;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
 }
+
+#menu-buttons button:hover {
+  background-color: hotpink;
+  color: white;
+  transform: scale(1.05);
+}
+
 /* Peli menee piiloon ennen alkua */
 #game-container {
   display: none;
@@ -307,7 +323,8 @@ h3 {
 /* Pelin lopetus */
 #game-end {
   display: none;
-  width: 800px;
+  width: 100%;
+  max-width: 800px;
   height: 400px;
   margin: auto;
   background-image: url("assets/backgroundpicture.png");
@@ -321,4 +338,28 @@ h3 {
 #end-message {
   font-size: 50px;
   font-family: monospace;
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Pelivalikko mobiilissa */
+@media (max-width: 600px) {
+  #menu-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #menu-buttons button {
+    max-width: 90%;
+  }
+ header h1 {
+    font-size: 24px;
+    text-align: center;
+  }
 }
