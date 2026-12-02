@@ -98,19 +98,47 @@ const movePlayer = (event, state) => {
 };
 
 gameGrid[gameState.currentPlayerPosition].classList.add("shooter");
-document.addEventListener("keydown", (event) => movePlayer(event, gameState));
+document.addEventListener("keydown", event => movePlayer(event, gameState));
 
 // kuinka usein ammus lähtee pelaajasta:
 setInterval(() => shoot(gameState), 700);
 
 //ampumisen funktio
-function shoot({ currentPlayerPosition, dataCenters, removedDataCenters }) {
-  let gunShot;
-  let currentShotPosition = currentPlayerPosition;
-  function moveShooter() {
-    if (gameState.gameover || gameState.gameWon) {
-      clearInterval(gunShot);
-      return;
+function shoot({currentPlayerPosition, dataCenters, removedDataCenters}) {
+    let gunShot
+    let currentShotPosition = currentPlayerPosition
+    function moveShooter() {
+        if (gameState.gameover || gameState.gameWon) {
+            clearInterval(gunShot);
+            return;
+        }
+        gameGrid[currentShotPosition].classList.remove("bullet")
+        currentShotPosition -= gridWidth
+
+        if (currentShotPosition < 0) {
+            clearInterval(gunShot)
+            return
+        }
+
+        gameGrid[currentShotPosition].classList.add("bullet")
+
+        if (gameGrid[currentShotPosition].classList.contains("datacenter")) {
+            gameGrid[currentShotPosition].classList.remove("bullet")
+            gameGrid[currentShotPosition].classList.remove("datacenter")
+            gameGrid[currentShotPosition].classList.add("boom")
+
+            setTimeout(() => gameGrid[currentShotPosition].classList.remove("boom"), 300)
+            clearInterval(gunShot)
+
+            const dataCenterRemoved = dataCenters.indexOf(currentShotPosition)
+            removedDataCenters.push(dataCenterRemoved)
+
+            if (removedDataCenters.length === dataCenters.length) {
+                gameState.gameWon = true
+                clearInterval(dataCenterID)
+                showEndScreen("YOU WIN!")
+            }
+        }
     }
     gameGrid[currentShotPosition].classList.remove("bullet");
     currentShotPosition -= gridWidth;
@@ -163,41 +191,22 @@ function dataCenterPhysics(state) {
     }
   }
 
-  for (let i = 0; i < state.dataCenters.length; i++) {
-    state.dataCenters[i] += state.direction;
-  }
+    for (let i = 0; i < state.dataCenters.length; i++) {
+        if (!state.removedDataCenters.includes(i) &&
+            state.dataCenters[i] >= gridWidth * (gridHeight - 1)) {
+            state.gameover = true
+            clearInterval(dataCenterID)
+            setTimeout(() => {
+                showEndScreen("GAME OVER")
+            }, 1000)
+            return
+        }
+    }
+
+    insertDataCenter(state)
 
   insertDataCenter(gameState);
 
-  if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
-    state.gameover = true;
-    clearInterval(dataCenterID);
-    setTimeout(() => {
-      showEndScreen("GAME OVER", calculateScore());
-    }, 1000);
-    return;
-  }
-
-  if (state.removedDataCenters.length === state.dataCenters.length) {
-    state.gameWon = true;
-    clearInterval(dataCenterID);
-    setTimeout(() => {
-      showEndScreen("YOU WIN!", calculateScore());
-    }, 1000);
-    return;
-  }
-  for (let i = 0; i < state.dataCenters.length; i++) {
-    if (!state.removedDataCenters.includes(i)) {
-      if (state.dataCenters[i] >= 280) {
-        state.gameover = true;
-        clearInterval(dataCenterID);
-        setTimeout(() => {
-          showEndScreen("GAME OVER", calculateScore());
-        }, 1000);
-        return;
-      }
-    }
-  }
 }
 dataCenterID = setInterval(() => dataCenterPhysics(gameState), 600);
 
