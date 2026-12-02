@@ -2,7 +2,7 @@
 
 ## Peli-idea ja tavoite
 
-<!-- TÄYDENNETÄÄN -->
+Olet luonnon ystävä, ja lähimetsääsi on pesiytynyt suuri määrä datakeskuksia. Tavoitteenasi on vaikuttaa ne pois ekologisuuden voimalla.
 
 ## Ominaisuudet ja toiminnallisuus
 
@@ -10,23 +10,31 @@
 
 ## Tiimin jäsenet
 
-Altina, Aurora, Kia, Roope ja Venla
+Altina, Kia, Roope ja Venla
 
 ## Käytetyt teknologiat
 
 - Python
 - Flask
 - JSON file storage
+- Vanilla Javascript
+- HTML
+- CSS
 
 ## Ohjeet
 
-<!--
-TÄYDENNETÄÄN pelin ohjeet ja pelin ajaminen?
--->
+Pelaaja "ampuu" automaattisesti, pelaajaa liikutetaan vasemmalla nuolinäppäimellä vasemmalle, ja oikealla nuolinäppäimellä oikealle. Pelin tavoite on päästä eroon jokaisesta datakeskuksesta. Mikäli datakeskukset ehtivät peliruudun alareunaan asti tai koskettavat pelaajaa, peli päättyy.
+
 
 ## Työnjako
 
-<!-- TÄYDENNETÄÄN -->
+Altina:
+
+Kia:
+
+Roope:
+
+Venla: Pelilogiikka (js); kuinka pelin osat vuorovaikuttavat keskenään, pelin clipart, ...
 
 ## Backend documentation
 
