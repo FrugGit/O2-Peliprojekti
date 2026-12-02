@@ -175,6 +175,7 @@ h1,
 h2,
 h3 {
   color: #7a5353;
+  font-family: monospace;
 }
 
 /* Aloita peli -linkki */
@@ -259,19 +260,19 @@ h3 {
 }
 /* Pelin aloitusvalikko */
 #game-menu {
-  display:flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  width: 800px;
+  width: 100%;
+  max-width: 800px;
   height: 400px;
   margin: auto;
   background-image: url("assets/backgroundpicture.png");
   background-size: cover;
-
-
 }
+
 /* Valikon napit */
 #menu-buttons button {
   width: 220px;
@@ -314,7 +315,8 @@ h3 {
 /* Pelin lopetus */
 #game-end {
   display: none;
-  width: 800px;
+  width: 100%;
+  max-width: 800px;
   height: 400px;
   margin: auto;
   background-image: url("assets/backgroundpicture.png");
@@ -334,4 +336,22 @@ input,
 textarea,
 select {
   font-family: inherit;
+}
+
+/* Pelivalikko mobiilissa */
+@media (max-width: 600px) {
+  #menu-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #menu-buttons button {
+    max-width: 90%;
+  }
+ header h1 {
+    font-size: 24px;
+    text-align: center;
+  }
 }
