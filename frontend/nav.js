@@ -6,6 +6,6 @@ function openNav() {
     if (nav.classList.contains("open")) {
         arrow.innerHTML = "<";
     } else {
-        arrow.innetHTML = ">";
+        arrow.innerHTML = ">";
     }
 }

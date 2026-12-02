@@ -3,14 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="nav.js" defer></script>
+    <title>Server Slayer - Home</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
-    <header></header>
 
     <!-- Navigointivalikko -->
     <nav id="s-nav">
@@ -18,38 +15,37 @@
       <a href="gamepage.html">Game</a>
       <a href="contactpage.html">Contact</a>
     </nav>
-    <button id="arrow" onclick="openNav()">></button>
-    
-    <h1>Space Invaders</h1>
+     <button id="arrow" type="button" onclick="openNav()">&gt;</button>
 
-    <!-- Valikon avauspainike -->
-  <button id="arrow" type="button" onclick="openNav()">☰</button>
 
     <!-- Sivun pääsisältö -->
     <main class="main-content">
 
       <!-- Pelin logo -->
       <header>
-        <h1>Nimi</h1>
+        <h1>Server Slayer</h1>
       </header>
 
       <!-- Pelin esittely ja ohjeet -->
       <section class="home-content">
 
-        <h2>Welcome to en muista pelin nimee!</h2>
+        <h2>Welcome to Server Slayer!</h2>
 
         <h3>About the game</h3>
         <p>
-          Welcome to our en muista pelin nimee!
-          Take control of your spaceship and
-          defend yourself against enemies.
+           Data centers have appeared in your local forest.
+          Your mission is to protect nature and restore
+          the balance between technology and the environment.
         </p>
 
         <h3>How to play</h3>
-        <p>
-          Control your spaceship, avoid enemies
-          and try to achieve the highest score.
-        </p>
+
+        <ul>
+          <li>Use the left and right arrow keys to move.</li>
+          <li>Your character shoots flowers automatically.</li>
+          <li>Destroy the data centers to earn points.</li>
+          <li>Try to achieve the highest score!</li>
+        </ul>
 
         <!-- Pelin aloituspainike -->
         <a href="gamepage.html">Start Game</a>
@@ -62,7 +58,8 @@
     </main>
 
     <script src="api.js"></script>
-    <script src="navigation.js"></script>
+    <script src="nav.js"></script>
+
 
   </body>
 </html>
