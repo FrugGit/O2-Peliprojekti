@@ -363,3 +363,16 @@ select {
     text-align: center;
   }
 }
+
+/* Yhteystietojen sähköpostit */
+.contact-info a {
+  color: #7a5353;
+  font-family: monospace;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-info a:hover {
+  color: hotpink;
+  text-decoration: underline;
+}
