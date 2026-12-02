@@ -1,32 +1,40 @@
-// Käynnistää pelin 
+// Käynnistää pelin
 function startGame() {
-    document.getElementById("game-menu").style.display = "none";
-    document.getElementById("game-container").style.display = "block";
-    const script = document.createElement("script");
-    script.src = "game.js";
-    document.body.appendChild(script);
+  document.getElementById("game-menu").style.display = "none";
+  document.getElementById("game-container").style.display = "block";
+  const script = document.createElement("script");
+  script.src = "game.js";
+  document.body.appendChild(script);
 }
 // Näyttää pelin ohjeet
 function showInstructions() {
-    document.getElementById("menu-buttons").style.display = "none";
-    document.getElementById("instructions").style.display = "block";
+  document.getElementById("menu-buttons").style.display = "none";
+  document.getElementById("instructions").style.display = "block";
 }
 // Näyttää pistetaulukon
 function showScoreboard() {
-    alert("Scoreboard");
+  alert("Scoreboard");
 }
 // Palaa takaisin aloitusvalikkoon
 function backToMenu() {
-    document.getElementById("instructions").style.display = "none";
-    document.getElementById("menu-buttons").style.display = "flex";
+  document.getElementById("instructions").style.display = "none";
+  document.getElementById("menu-buttons").style.display = "flex";
 }
 // Näyttää pelin lopetuksen
-function showEndScreen(message) {
-    document.getElementById("game-container").style.display = "none";
-    document.getElementById("game-end").style.display = "flex";
-    document.getElementById("end-message").textContent= message;
-if (message === "GAME OVER") {
+function showEndScreen(message, score) {
+  const playerName = prompt("Enter your name (max 4 letters):")
+    ?.toUpperCase()
+    .replace(/[^A-Z]/g, "")
+    .slice(0, 4);
+  if (playerName) {
+    saveScore(playerName, score);
+  }
+
+  document.getElementById("game-container").style.display = "none";
+  document.getElementById("game-end").style.display = "flex";
+  document.getElementById("end-message").textContent = message;
+  if (message === "GAME OVER") {
     document.getElementById("end-reason").textContent =
-    "The data centers reached the bottom!";
-}
+      "The data centers reached the bottom!";
+  }
 }
