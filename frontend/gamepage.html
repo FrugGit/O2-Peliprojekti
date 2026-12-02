@@ -8,7 +8,9 @@
      <title>Server Slayer - Game</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="nav.js" defer></script>
+
     <!-- <script src="game.js" defer></script> -->
+     <script src="api.js" defer></script>
     <script src="gamemenu.js" defer></script>
   </head>
 
@@ -53,14 +55,14 @@
 
       <!-- Pelialue -->
       <div id="game-container"></div>
+      <div id="game-end">
+       <h1 id="end-message"></h1>
+        <p id="end-reason"></p>
 
-       <!-- Plein lopetus-->
-        <div id="game-end">
-          <h1 id="end-message"></h1>
-          <p id="end-reason"></p>
-          <button onclick="location.reload()">BACK TO MENU</button>
-        </div>
+        <div id="result"></div>
+
+        <button onclick="location.reload()">BACK TO MENU</button>
+      </div>
     </main>
-
   </body>
 </html>

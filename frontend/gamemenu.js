@@ -21,19 +21,25 @@ function backToMenu() {
   document.getElementById("menu-buttons").style.display = "flex";
 }
 // Näyttää pelin lopetuksen
+// Näyttää pelin lopetuksen
 function showEndScreen(message, score) {
-  const playerName = prompt("Enter your name (max 4 letters):")
-    ?.toUpperCase()
-    .replace(/[^A-Z]/g, "")
-    .slice(0, 4);
-  if (playerName) {
-    saveScore(playerName, score);
-  }
-
   document.getElementById("game-container").style.display = "none";
   document.getElementById("game-end").style.display = "flex";
   document.getElementById("end-message").textContent = message;
+
   if (message === "GAME OVER") {
     document.getElementById("end-reason").textContent =
-    "The data centers reached the bottom ;)";
+      "The data centers reached the bottom ;)";
+  }
+
+  setTimeout(() => {
+    const playerName = prompt("Enter your name (max 4 letters):")
+      ?.toUpperCase()
+      .replace(/[^A-Z]/g, "")
+      .slice(0, 4);
+
+    if (playerName) {
+      saveScore(playerName, score);
+    }
+  }, 3000);
 }
