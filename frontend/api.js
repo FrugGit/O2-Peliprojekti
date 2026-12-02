@@ -42,6 +42,3 @@ function saveScore(name, score) {
       console.error("Error saving score:", error);
     });
 }
-
-// Hakee pisteet sivun avautuessa
-loadScores();
