@@ -67,6 +67,9 @@ function removeFromGrid({ dataCenters }) {
 }
 
 const movePlayer = (event, state) => {
+    if (state.gameover || state.gameWon) {
+        return;
+    }
     // nuolinäppäinten painallusten eventit täällä
     const oldPosition = state.currentPlayerPosition;
     const column = oldPosition % gridWidth;
@@ -80,10 +83,18 @@ const movePlayer = (event, state) => {
     }
     gameGrid[oldPosition].classList.remove("shooter")
     gameGrid[state.currentPlayerPosition].classList.add("shooter")
+
+if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
+    state.gameover = true;
+    clearInterval(dataCenterID);
+    showEndScreen("GAME OVER");
+    return;
+}
 };
 
 gameGrid[gameState.currentPlayerPosition].classList.add("shooter");
 document.addEventListener("keydown", event => movePlayer(event, gameState));
+
 
 // kuinka usein ammus lähtee pelaajasta:
 setInterval(() => shoot(gameState), 700);
@@ -94,6 +105,10 @@ function shoot({currentPlayerPosition, dataCenters, removedDataCenters}) {
     let gunShot
     let currentShotPosition = currentPlayerPosition
     function moveShooter() {
+        if (gameState.gameover || gameState.gameWon) {
+            clearInterval(gunShot);
+            return;
+        }
         gameGrid[currentShotPosition].classList.remove("bullet")
         currentShotPosition -= gridWidth
 
@@ -150,14 +165,33 @@ function dataCenterPhysics(state) {
     if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
         state.gameover = true
         clearInterval(dataCenterID)
+        setTimeout(() => {
+        showEndScreen("GAME OVER");
+        }, 1000)
+        return;
     }
 
     if (state.removedDataCenters.length === state.dataCenters.length) {
         state.gameWon = true
         clearInterval(dataCenterID)
+        setTimeout(() => {
+        showEndScreen("YOU WIN!");
+        }, 1000);
+        return;
+    }
+    for (let i = 0; i < state.dataCenters.length; i++) {
+        if (!state.removedDataCenters.includes(i)) {
+            if (state.dataCenters[i] >= 280) {
+                state.gameover = true;
+                clearInterval(dataCenterID);
+                setTimeout(() => {
+                showEndScreen("GAME OVER");
+                }, 1000) 
+                return;
+            }
+        }
     }
 }
-
 dataCenterID = setInterval(() => dataCenterPhysics(gameState), 600)
 
 // console.log(gameState.gameover, gameState.gameWon)
