@@ -27,6 +27,6 @@ function showEndScreen(message) {
     document.getElementById("end-message").textContent= message;
 if (message === "GAME OVER") {
     document.getElementById("end-reason").textContent =
-    "The data centers reached the bottom!";
+    "The data centers reached the bottom ;)";
 }
 }
