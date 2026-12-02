@@ -1,5 +1,7 @@
 # O2-Peliprojekti
 
+# Server Slayer
+
 ## Peli-idea ja tavoite
 
 Olet luonnon ystävä, ja lähimetsääsi on pesiytynyt suuri määrä datakeskuksia. Tavoitteenasi on vaikuttaa ne pois ekologisuuden voimalla.
