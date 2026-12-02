@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import json
 import os
@@ -8,19 +8,19 @@ CORS(app)
 SCORES_FILE = os.path.join(os.path.dirname(__file__), "jsondata", "scores.json")
 
 
-def load_scores():
-    with open(SCORES_FILE, "r") as file:
-        return json.load(file)
-
-
 @app.route("/")
 def home():
-    return "Space invaders server is running!"
+    return send_from_directory("static", "index.html")
 
 
 @app.route("/api/test")
 def test_api():
     return jsonify({"message": "Hello from Flask!", "status": "success"})
+
+
+@app.route("/<path:filename>")
+def serve_static(filename):
+    return send_from_directory("static", filename)
 
 
 @app.route("/api/scores", methods=["GET"])
@@ -53,6 +53,11 @@ def add_score():
         json.dump(scores, file, indent=4)
 
     return jsonify({"message": "Score saved successfully!"}), 201
+
+
+def load_scores():
+    with open(SCORES_FILE, "r") as file:
+        return json.load(file)
 
 
 if __name__ == "__main__":

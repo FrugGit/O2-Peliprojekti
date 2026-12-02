@@ -25,18 +25,17 @@ Altina, Kia, Roope ja Venla
 
 Pelaaja "ampuu" automaattisesti, pelaajaa liikutetaan vasemmalla nuolinäppäimellä vasemmalle, ja oikealla nuolinäppäimellä oikealle. Pelin tavoite on päästä eroon jokaisesta datakeskuksesta. Mikäli datakeskukset ehtivät peliruudun alareunaan asti tai koskettavat pelaajaa, peli päättyy.
 
-
 ## Työnjako
 
 Altina:
 
 Kia:
 
-Roope:
+Roope: Flask, api, pistetaulukko, pisteiden ylläpito ja render palvelu.
 
 Venla: Pelilogiikka (js); kuinka pelin osat vuorovaikuttavat keskenään, pelin clipart, ...
 
-## Backend documentation
+## Backend dokumentaatio
 
 ### Backend
 
