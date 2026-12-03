@@ -108,87 +108,91 @@ function shoot({ currentPlayerPosition, dataCenters, removedDataCenters }) {
   let gunShot;
   let currentShotPosition = currentPlayerPosition;
 
-  function moveShooter() {
-    if (gameState.gameover || gameState.gameWon) {
-      clearInterval(gunShot);
-      return;
+    function moveShooter() {
+        if (gameState.gameover || gameState.gameWon) {
+            clearInterval(gunShot);
+            return;
+        }
+        gameGrid[currentShotPosition].classList.remove("bullet")
+        currentShotPosition -= gridWidth
+
+        if (currentShotPosition < 0) {
+            clearInterval(gunShot)
+            return
+        }
+
+        gameGrid[currentShotPosition].classList.add("bullet")
+
+        if (gameGrid[currentShotPosition].classList.contains("datacenter")) {
+            gameGrid[currentShotPosition].classList.remove("bullet")
+            gameGrid[currentShotPosition].classList.remove("datacenter")
+            gameGrid[currentShotPosition].classList.add("boom")
+
+            setTimeout(() => gameGrid[currentShotPosition].classList.remove("boom"), 300)
+            clearInterval(gunShot)
+
+            const dataCenterRemoved = dataCenters.indexOf(currentShotPosition)
+            removedDataCenters.push(dataCenterRemoved)
+
+            if (removedDataCenters.length === dataCenters.length) {
+                gameState.gameWon = true
+                clearInterval(dataCenterID)
+                showEndScreen("YOU WIN!")
+            }
+        }
     }
-
-    gameGrid[currentShotPosition].classList.remove("bullet");
-    currentShotPosition -= gridWidth;
-
-    if (currentShotPosition < 0) {
-      clearInterval(gunShot);
-      return;
-    }
-
-    gameGrid[currentShotPosition].classList.add("bullet");
-
-    if (gameGrid[currentShotPosition].classList.contains("datacenter")) {
-      gameGrid[currentShotPosition].classList.remove("bullet");
-      gameGrid[currentShotPosition].classList.remove("datacenter");
-      gameGrid[currentShotPosition].classList.add("boom");
-
-      setTimeout(
-        () => gameGrid[currentShotPosition].classList.remove("boom"),
-        300
-      );
-
-      clearInterval(gunShot);
-
-      const dataCenterRemoved = dataCenters.indexOf(currentShotPosition);
-      removedDataCenters.push(dataCenterRemoved);
-
-      if (removedDataCenters.length === dataCenters.length) {
-        gameState.gameWon = true;
-        clearInterval(gameState.dataCenterID);
-        showEndScreen("YOU WIN!", calculateScore());
-      }
-    }
-  }
-
-  gunShot = setInterval(moveShooter, 100);
+    gunShot = setInterval(moveShooter, 100)
 }
 
 function dataCenterPhysics(state) {
-  const leftEdge = state.dataCenters[0] % gridWidth === 0;
-  const rightEdge =
-    state.dataCenters[state.dataCenters.length - 1] % gridWidth ===
-    gridWidth - 1;
-  removeFromGrid(gameState);
+    const leftEdge = state.dataCenters[0] % gridWidth === 0
+    const rightEdge = state.dataCenters[state.dataCenters.length - 1] % gridWidth === gridWidth - 1
+    removeFromGrid(gameState)
 
-  if (rightEdge && state.isGoingRight) {
+    if (rightEdge && state.isGoingRight) {
+
+        for (let i = 0; i < state.dataCenters.length; i++) {
+            state.dataCenters[i] += gridWidth + 1
+            state.direction = -1
+            state.isGoingRight = false
+        }
+    }
+
+    if (leftEdge && !state.isGoingRight) {
+        for (let i = 0; i < state.dataCenters.length; i++) {
+            state.dataCenters[i] += gridWidth - 1
+            state.direction = 1
+            state.isGoingRight = true
+        }
+    }
+
     for (let i = 0; i < state.dataCenters.length; i++) {
-      state.dataCenters[i] += gridWidth + 1;
-      state.direction = -1;
-      state.isGoingRight = false;
+        state.dataCenters[i] += state.direction
     }
-  }
 
-  if (leftEdge && !state.isGoingRight) {
     for (let i = 0; i < state.dataCenters.length; i++) {
-      state.dataCenters[i] += gridWidth - 1;
-      state.direction = 1;
-      state.isGoingRight = true;
+        if (!state.removedDataCenters.includes(i) &&
+            state.dataCenters[i] >= gridWidth * (gridHeight - 1)) {
+            state.gameover = true
+            clearInterval(dataCenterID)
+            setTimeout(() => {
+                showEndScreen("GAME OVER")
+            }, 1000)
+            return
+        }
     }
-  }
 
-  for (let i = 0; i < state.dataCenters.length; i++) {
-    if (
-      !state.removedDataCenters.includes(i) &&
-      state.dataCenters[i] >= gridWidth * (gridHeight - 1)
-    ) {
-     state.gameover = true;
-     clearInterval(gameState.dataCenterID);
-     setTimeout(() => {
-        showEndScreen("GAME OVER", calculateScore());
-    }, 1000);
+    insertDataCenter(state)
 
-return;
+    if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
+        state.gameover = true
+        clearInterval(dataCenterID)
+        setTimeout(() => {
+        showEndScreen("GAME OVER");
+        }, 1000)
+        return;
     }
-  }
-  insertDataCenter(state);
+
 }
-gameState.dataCenterID = setInterval(() => dataCenterPhysics(gameState), 8000);
-
+dataCenterID = setInterval(() => dataCenterPhysics(gameState), 600)
 // console.log(gameState.gameover, gameState.gameWon)
