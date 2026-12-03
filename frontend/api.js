@@ -1,17 +1,15 @@
-const result = document.querySelector("#result");
-
 //  Hakee palvelimelle tallennetut pisteet
-function loadScores() {
-  fetch("http://127.0.0.1:5000/api/scores")
+function loadScores(resultElement) {
+  fetch("/api/scores")
     .then((response) => response.json())
     .then((data) => {
-      result.innerHTML = data
+      resultElement.innerHTML = data
         .map((player) => `<p>${player.name}: ${player.score}</p>`)
         .join("");
     })
     .catch((error) => {
       console.error("Error", error);
-      result.textContent = "Could not connect to server";
+      resultElement.textContent = "Could not connect to server";
     });
 }
 
@@ -21,7 +19,7 @@ function saveScore(name, score) {
     name: name,
     score: score,
   };
-  fetch("http://127.0.0.1:5000/api/scores", {
+  fetch("/api/scores", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -36,7 +34,6 @@ function saveScore(name, score) {
     })
     .then((data) => {
       console.log(data);
-      loadScores();
     })
     .catch((error) => {
       console.error("Error saving score:", error);

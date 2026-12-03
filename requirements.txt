@@ -1,3 +1,4 @@
 ##Tänne tulee depsut, esim:
 Flask
-CORS
+Flask-Cors
+gunicorn

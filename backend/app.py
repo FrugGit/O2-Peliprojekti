@@ -6,29 +6,34 @@ import os
 app = Flask(__name__)
 CORS(app)
 SCORES_FILE = os.path.join(os.path.dirname(__file__), "jsondata", "scores.json")
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
 
 
 @app.route("/")
 def home():
-    return send_from_directory("static", "index.html")
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 
+# API-rajapinnan testaus
 @app.route("/api/test")
 def test_api():
     return jsonify({"message": "Hello from Flask!", "status": "success"})
 
 
+# Flask voi tarjota sivut, hakemiston ja esim assets kansion sisällön oikein
 @app.route("/<path:filename>")
 def serve_static(filename):
-    return send_from_directory("static", filename)
+    return send_from_directory(FRONTEND_DIR, filename)
 
 
+# Lukee scores.json tiedoston ja palauttaa pisteet JSON-muodossa frontendille
 @app.route("/api/scores", methods=["GET"])
 def get_scores():
     scores = load_scores()
     return jsonify(scores)
 
 
+# Lukee datan, validoi pisteet ja nimen, lisää listaan, järjestää laskevaan järkkään ja tallentaa takaisin JSON-tiedostoon
 @app.route("/api/scores", methods=["POST"])
 def add_score():
     data = request.get_json()
@@ -55,6 +60,7 @@ def add_score():
     return jsonify({"message": "Score saved successfully!"}), 201
 
 
+# Lukee pisteet tiedostosta
 def load_scores():
     with open(SCORES_FILE, "r") as file:
         return json.load(file)

@@ -1,11 +1,11 @@
 #game-container {
+  /* Piilottaa pelin alussa */
+  display: none;
   border: 2px solid #7a5353;
   line-height: 0;
   width: 800px;
   height: 600px;
   /* font-family:monospace; */
-
-
 }
 
 .grid {
@@ -41,7 +41,7 @@
 }
 
 .bullet {
-  background: url(./assets/flower_bullet.png)
+  background: url(./assets/flower_bullet.png);
 }
 
 /* datakeskus:*/
@@ -52,7 +52,6 @@
 /* tälle voisi vielä tehdä oman png:n jos ehditään */
 .boom {
   background-color: rgba(178, 34, 34, 0.495);
-
 }
 
 /* Navigatio keskellä */
@@ -69,7 +68,7 @@
   justify-content: center;
   align-items: center;
   box-shadow: 5px 0px 10px magenta;
-z-index: 1000;
+  z-index: 1000;
 }
 
 #s-nav a {
@@ -83,7 +82,7 @@ z-index: 1000;
   border: 2px solid #7a5353;
   border-radius: 5px;
   box-sizing: border-box;
-  box-shadow: 9px 5px 10px magenta
+  box-shadow: 9px 5px 10px magenta;
 }
 
 /* Nuoli */
@@ -97,7 +96,7 @@ z-index: 1000;
   border: none;
   cursor: pointer;
   transition: 0.3s;
-  z-index: 1001; 
+  z-index: 1001;
 }
 /* Kun se avautuu */
 #s-nav.open {
@@ -109,9 +108,9 @@ z-index: 1000;
 /* Sivun yleinen asettelu */
 body {
   margin: 0;
-  font-family:monospace;
+  font-family: monospace;
   background-color: #fff5f8;
-  background:url(./assets/background_body.png);
+  background: url(./assets/background_body.png);
   background-size: 100%;
 }
 
@@ -159,7 +158,6 @@ header img {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   user-select: none;
 } */
-
 
 main {
   display: flex;
@@ -302,16 +300,26 @@ h3 {
   transform: scale(1.05);
 }
 
-/* Peli menee piiloon ennen alkua */
+/* Tää on turha niin siirretty ensimmäisen määrittelyn sisään
 #game-container {
   display: none;
 }
+*/
+
 /* Pelin ohjeet */
 #instructions {
   display: none;
   text-align: center;
   font-size: 18px;
 }
+
+/* Pistetaulukko */
+#scoreboard {
+  display: none;
+  text-align: center;
+  font-size: 18px;
+}
+
 /* Nappien koko */
 #menu-buttons button {
   width: 220px;
@@ -358,7 +366,7 @@ select {
   #menu-buttons button {
     max-width: 90%;
   }
- header h1 {
+  header h1 {
     font-size: 24px;
     text-align: center;
   }

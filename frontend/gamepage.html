@@ -1,21 +1,18 @@
-
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <title>Server Slayer - Game</title>
+    <title>Server Slayer - Game</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="nav.js" defer></script>
 
     <!-- <script src="game.js" defer></script> -->
-     <script src="api.js" defer></script>
+    <script src="api.js" defer></script>
     <script src="gamemenu.js" defer></script>
   </head>
 
   <body>
-
     <!-- Navigointivalikko -->
     <nav id="s-nav">
       <a href="index.html">Homepage</a>
@@ -28,38 +25,39 @@
 
     <!-- Sivun pääsisältö -->
     <main class="main-content">
-
       <!-- Pelin logo -->
       <header>
-         <img src="assets/logo_serverslayer.png" alt="Server Slayer"/>
+        <img src="assets/logo_serverslayer.png" alt="Server Slayer" />
       </header>
 
-    <!-- Pelin aloitusvalikko -->
+      <!-- Pelin aloitusvalikko -->
       <div id="game-menu">
-      <div id="menu-buttons">
-      <button onclick="startGame()">START</button>
-      <button onclick="showInstructions()">INSTRUCTIONS</button>
-      <button onclick="showScoreboard()">SCOREBOARD</button>
-    </div>
+        <div id="menu-buttons">
+          <button onclick="startGame()">START</button>
+          <button onclick="showInstructions()">INSTRUCTIONS</button>
+          <button onclick="showScoreboard()">SCOREBOARD</button>
+        </div>
 
-    <!-- Pelin ohjeet -->
-     <div id="instructions">
-     <h2>INSTRUCTIONS</h2>
-     <p>Use the left and right arrow keys to move.</p>
-     <p>Shooting is automatic.</p>
-     <p>Destroy the data centers.</p>
-     <p>Try to get the highest score!</p>
-     <button onclick="backToMenu()">BACK</button>
-     </div>
-</div>
-
+        <!-- Pelin ohjeet -->
+        <div id="instructions">
+          <h2>INSTRUCTIONS</h2>
+          <p>Use the left and right arrow keys to move.</p>
+          <p>Shooting is automatic.</p>
+          <p>Destroy the data centers.</p>
+          <p>Try to get the highest score!</p>
+          <button onclick="backToMenu()">BACK</button>
+        </div>
+        <div id="scoreboard">
+          <h2>SCOREBOARD</h2>
+          <div id="result"></div>
+          <button onclick="backToMenu()">BACK</button>
+        </div>
+      </div>
       <!-- Pelialue -->
       <div id="game-container"></div>
       <div id="game-end">
-       <h1 id="end-message"></h1>
+        <h1 id="end-message"></h1>
         <p id="end-reason"></p>
-
-        <div id="result"></div>
 
         <button onclick="location.reload()">BACK TO MENU</button>
       </div>
