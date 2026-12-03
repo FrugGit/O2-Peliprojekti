@@ -320,7 +320,8 @@ h3 {
   font-size: 18px;
 }
 
-/* Nappien koko */
+/* Nappien koko
+Määritelty 2 kertaa nyt??
 #menu-buttons button {
   width: 220px;
   height: 55px;
@@ -328,6 +329,8 @@ h3 {
   color: green;
   font-family: monospace;
 }
+*/
+
 /* Pelin lopetus */
 #game-end {
   display: none;
