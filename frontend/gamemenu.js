@@ -13,16 +13,24 @@ function showInstructions() {
 }
 // Näyttää pistetaulukon
 function showScoreboard() {
-  alert("Scoreboard");
+  document.getElementById("menu-buttons").style.display = "none";
+  document.getElementById("scoreboard").style.display = "block";
+
+  const resultElement = document.getElementById("result");
+  loadScores(resultElement);
 }
 // Palaa takaisin aloitusvalikkoon
 function backToMenu() {
   document.getElementById("instructions").style.display = "none";
+  document.getElementById("scoreboard").style.display = "none";
   document.getElementById("menu-buttons").style.display = "flex";
 }
 // Näyttää pelin lopetuksen
-// Näyttää pelin lopetuksen
 function showEndScreen(message, score) {
+  if (document.getElementById("game-end").style.display === "flex") {
+    return;
+  }
+
   document.getElementById("game-container").style.display = "none";
   document.getElementById("game-end").style.display = "flex";
   document.getElementById("end-message").textContent = message;
