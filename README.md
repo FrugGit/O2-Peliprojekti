@@ -29,7 +29,7 @@ Pelaaja "ampuu" automaattisesti, pelaajaa liikutetaan vasemmalla nuolinäppäime
 
 ## Työnjako
 
-Altina:
+Altina: Sivu navigointi, Pelin aloitusvalikko, Pelin lopetuksen tekeminen. 
 
 Kia:
 
