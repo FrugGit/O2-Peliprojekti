@@ -49,5 +49,5 @@ function showEndScreen(message, score) {
     if (playerName) {
       saveScore(playerName, score);
     }
-  }, 3000);
+  }, 600);
 }
