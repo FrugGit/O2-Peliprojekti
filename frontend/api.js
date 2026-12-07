@@ -1,6 +1,6 @@
 //  Hakee palvelimelle tallennetut pisteet
 function loadScores(resultElement) {
-  fetch("/api/scores")
+  fetch("http://127.0.0.1:5000/api/scores")
     .then((response) => response.json())
     .then((data) => {
       resultElement.innerHTML = data
@@ -13,13 +13,14 @@ function loadScores(resultElement) {
     });
 }
 
+// fetchiin tarvihtee vielä oikean urlin kun on julkaistu sovellus
 // Tallentaa pelaajan pisteet palvelimelle
 function saveScore(name, score) {
   const player = {
     name: name,
     score: score,
   };
-  fetch("/api/scores", {
+  fetch("http://127.0.0.1:5000/api/scores", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
