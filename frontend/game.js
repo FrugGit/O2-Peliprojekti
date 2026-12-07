@@ -20,6 +20,7 @@ const gameState = {
     40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
     59,
   ],
+  maxDatacenters : 60,
   removedDataCenters: [],
 };
 
@@ -105,7 +106,7 @@ document.addEventListener("keydown", (event) => movePlayer(event, gameState));
 setInterval(() => shoot(gameState), 700);
 
 //ampumisen funktio
-function shoot({ currentPlayerPosition, dataCenters, removedDataCenters }) {
+function shoot({ currentPlayerPosition, dataCenters, removedDataCenters, maxDatacenters }) {
   let gunShot;
   let currentShotPosition = currentPlayerPosition;
 
@@ -136,9 +137,13 @@ function shoot({ currentPlayerPosition, dataCenters, removedDataCenters }) {
       clearInterval(gunShot);
 
       const dataCenterRemoved = dataCenters.indexOf(currentShotPosition);
+      dataCenters = [
+        ...dataCenters.slice(0, dataCenterRemoved),
+        ...dataCenters.slice(dataCenterRemoved + 1, dataCenters.length - 1)
+      ]
       removedDataCenters.push(dataCenterRemoved);
 
-      if (removedDataCenters.length === dataCenters.length) {
+      if (removedDataCenters.length === maxDatacenters) {
         gameState.gameWon = true;
         clearInterval(gameState.dataCenterID);
         showEndScreen("YOU WIN!", calculateScore());
