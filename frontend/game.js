@@ -20,7 +20,7 @@ const gameState = {
     40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
     59,
   ],
-  maxDatacenters : 60,
+  maxDatacenters : 60,// lisätty jotta pelin lopetus ei ole riippuvainen dataCentersin senhetkisestä pituudesta
   removedDataCenters: [],
 };
 
@@ -180,22 +180,23 @@ function dataCenterPhysics(state) {
     state.dataCenters[i] += state.direction;
   }
 
-  for (let i = 0; i < state.dataCenters.length; i++) {
-    if (
-      !state.removedDataCenters.includes(i) &&
-      state.dataCenters[i] >= gridWidth * (gridHeight - 1)
-    ) {
-      state.gameover = true;
-      clearInterval(gameState.dataCenterID);
-      setTimeout(() => {
-        showEndScreen("GAME OVER", calculateScore());
-      }, 1000);
-      return;
-    }
+  // game over kun datacenter osuu pelaajan riviin!
+  const bottomRowStart = gridWidth * (gridHeight - 1);
+  const dataCenterReachedBottom = state.dataCenters.some((position, index) =>
+    !state.removedDataCenters.includes(index) && position >= bottomRowStart,
+  );
+  if (dataCenterReachedBottom) {
+    state.gameover = true;
+    clearInterval(state.dataCenterID);
+    setTimeout(() => {
+      showEndScreen("GAME OVER", calculateScore());
+    }, 1000);
+    return;
   }
 
   insertDataCenter(state);
 
+  // game over kun datacenter osuu pelaajaan
   if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
     state.gameover = true;
     clearInterval(gameState.dataCenterID);
@@ -206,4 +207,3 @@ function dataCenterPhysics(state) {
   }
 }
 gameState.dataCenterID = setInterval(() => dataCenterPhysics(gameState), 600);
-// console.log(gameState.gameover, gameState.gameWon)
