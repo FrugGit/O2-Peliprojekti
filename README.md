@@ -1,6 +1,6 @@
 # O2-Peliprojekti
 
-# Server Slayer
+# [Server Slayer](https://o2-peliprojekti.onrender.com/)
 
 ## Peli-idea ja tavoite
 
@@ -29,7 +29,7 @@ Pelaaja "ampuu" automaattisesti, pelaajaa liikutetaan vasemmalla nuolinäppäime
 
 ## Työnjako
 
-Altina: Sivu navigointi, Pelin aloitusvalikko, Pelin lopetuksen tekeminen. 
+Altina: Sivu navigointi, Pelin aloitusvalikko, Pelin lopetuksen tekeminen.
 
 Kia:
 
