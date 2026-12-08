@@ -31,7 +31,27 @@ Pelaaja "ampuu" automaattisesti, pelaajaa liikutetaan vasemmalla nuolinäppäime
 
 Altina: Sivu navigointi, Pelin aloitusvalikko, Pelin lopetuksen tekeminen.
 
-Kia:
+Kia: Etusivun, pelisivun ja yhteystietosivun HTML-rakenteen toteuttaminen ja muokkaaminen.
+
+Verkkosivujen ulkoasun suunnittelu ja CSS-tyylien muokkaaminen.
+
+Sivujen responsiivisuuden parantaminen.
+
+Navigointivalikon toteuttaminen ja yhdistäminen ryhmän JavaScript-koodiin.
+
+Yhteystietosivun kuvan ja yhteystietojen lisääminen.
+
+Pelin käynnistymiseen ja ampumiseen liittyvien virheiden korjaaminen.
+
+Pelin nopeuden säätäminen ja ajastimien korjaaminen.
+
+Pelin lopetusruudun ja pelaajan nimikyselyn muokkaaminen.
+
+API-yhteyden yhdistäminen pelisivuun.
+
+Flask-palvelimen käyttöönotto ja pisteiden tallentamisen testaaminen.
+
+Pelin testaaminen ja JavaScript-virheiden selvittäminen selaimen kehittäjätyökaluilla.
 
 Roope: Flask, api, pistetaulukko, pisteiden ylläpito ja render palvelu.
 
