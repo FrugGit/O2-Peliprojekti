@@ -196,7 +196,7 @@ function dataCenterPhysics(state) {
 
   insertDataCenter(state);
 
-  // game over kun datacenter osuu pelaajaan
+  // game over kun datacenter osuu pelaajaan (ei välttämättä enää tarpeellinen koska viimeinen rivi tuottaa pelin lopun)
   if (gameGrid[state.currentPlayerPosition].classList.contains("datacenter")) {
     state.gameover = true;
     clearInterval(gameState.dataCenterID);
