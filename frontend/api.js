@@ -1,6 +1,6 @@
 //  Hakee palvelimelle tallennetut pisteet
 function loadScores(resultElement) {
-  fetch("http://127.0.0.1:5000/api/scores")
+  fetch("https://o2-peliprojekti.onrender.com/api/scores")
     .then((response) => response.json())
     .then((data) => {
       resultElement.innerHTML = data
@@ -20,7 +20,7 @@ function saveScore(name, score) {
     name: name,
     score: score,
   };
-  fetch("http://127.0.0.1:5000/api/scores", {
+  fetch("https://o2-peliprojekti.onrender.com/api/scores", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
